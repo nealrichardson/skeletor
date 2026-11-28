@@ -84,7 +84,7 @@ skeletor <- function (pkg,
         }
     }
     ## And email
-    if (!is.null(name)) {
+    if (!is.null(email)) {
         files[["DESCRIPTION"]] <- gsub("youremail@example.com", email,
             files[["DESCRIPTION"]])
     }

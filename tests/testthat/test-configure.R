@@ -41,6 +41,11 @@ public({
     test_that("configure sets the options in the current session too", {
         expect_identical(getOption("skeletor.name"), "State Your Name")
     })
+    test_that("configure overwrites its own line when it is the only line", {
+        configure(name="Updated Name", email="updated@example.com", file=f2)
+        expect_identical(readLines(f2),
+            'options(skeletor.name="Updated Name", skeletor.email="updated@example.com") # Added by skeletor::configure')
+    })
 
     test_that("configure with empty args doesn't create a file if it doesn't exist", {
         f3 <- tempfile()
