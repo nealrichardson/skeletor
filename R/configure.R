@@ -48,7 +48,7 @@ configure <- function (name=NULL, email=NULL, github=NULL, file="~/.Rprofile") {
         }
         if (nchar(opts)) { ## Only add ours if it is non-empty
             ## Add a line of padding if needed
-            if (nchar(lines[length(lines)])) {
+            if (length(lines) && nchar(lines[length(lines)])) {
                 lines <- c(lines, "")
             }
             ## Add our line
